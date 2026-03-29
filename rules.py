@@ -10,7 +10,7 @@ import random as _rng
 
 # === Grid ===
 GRID_SIZE = 7
-WALL_DENSITY = 0.08
+WALL_DENSITY = 0.10
 
 # === Player ===
 MAX_HP = 30
