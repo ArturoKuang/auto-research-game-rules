@@ -39,11 +39,18 @@ SPAWN_MARGIN = 1  # tiles from corner
 
 def on_hit(attacker, defender, damage):
     """Called when a projectile hits a player. Return actual damage dealt.
-    Recoil 5 + 50% crit 3x on 7x7 grid with close spawns."""
+    Wild variance: 20% whiff, 30% normal, 30% 2x, 20% 4x.
+    Whiffs waste greedy's shots. Quads give random upset potential."""
     attacker.hp -= 5  # recoil
-    if _rng.random() < 0.50:
-        return int(damage * 3)
-    return damage
+    roll = _rng.random()
+    if roll < 0.20:
+        return 0  # whiff — projectile hit but no damage
+    elif roll < 0.50:
+        return damage
+    elif roll < 0.80:
+        return damage * 2
+    else:
+        return damage * 4
 
 
 def on_pickup(player, pickup_type):
