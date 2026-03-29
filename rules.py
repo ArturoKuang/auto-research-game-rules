@@ -9,26 +9,26 @@ runs evaluate.py, and keeps or discards based on the composite score.
 import random as _rng
 
 # === Grid ===
-GRID_SIZE = 7
-WALL_DENSITY = 0.08
+GRID_SIZE = 11
+WALL_DENSITY = 0.15
 
 # === Player ===
-MAX_HP = 50
+MAX_HP = 60
 MOVE_SPEED = 1  # tiles per action (always 1 for grid movement)
 
 # === Combat ===
 ATTACK_DAMAGE = 10
 PROJECTILE_SPEED = 2  # tiles moved per tick
-PROJECTILE_RANGE = 6  # covers most of grid
+PROJECTILE_RANGE = 10  # long range
 ATTACK_COOLDOWN = 1   # rapid fire
 
 # === Pickups ===
-HEALTH_PACK_HEAL = 15
-HEALTH_PACK_COUNT = 1
+HEALTH_PACK_HEAL = 20
+HEALTH_PACK_COUNT = 3
 PICKUP_RESPAWN_TICKS = 30
 
 # === Game ===
-MAX_TICKS = 200
+MAX_TICKS = 300
 TICK_RATE = 10  # ticks per second (visual mode only)
 
 # === Spawn ===
@@ -39,9 +39,8 @@ SPAWN_MARGIN = 1  # tiles from corner
 
 def on_hit(attacker, defender, damage):
     """Called when a projectile hits a player. Return actual damage dealt.
-    High recoil (8) + 50% crit 3x. Crits don't one-shot at 50 HP,
-    so games last longer giving random more chances."""
-    attacker.hp -= 8  # heavy recoil
+    Recoil 5 + 50% crit 3x. Larger grid means more random shots over time."""
+    attacker.hp -= 5  # recoil
     if _rng.random() < 0.50:
         return int(damage * 3)
     return damage
@@ -54,6 +53,6 @@ def on_pickup(player, pickup_type):
 
 def spawn_positions(grid_size):
     """Return ((x1,y1), (x2,y2)) spawn positions — must be rotationally symmetric.
-    Spawn on same row near center, 2 tiles apart for immediate combat."""
+    Close spawns on same row for immediate engagement."""
     mid = grid_size // 2
     return ((mid - 1, mid), (mid + 1, mid))
