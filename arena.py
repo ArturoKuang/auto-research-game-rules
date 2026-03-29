@@ -313,10 +313,11 @@ def step_state(state, actions):
             for p in state.players:
                 if p.x == pickup.x and p.y == pickup.y and p.hp < rules.MAX_HP:
                     heal = rules.on_pickup(p, "health")
+                    actual_heal = min(heal, rules.MAX_HP - p.hp)
                     p.hp = min(p.hp + heal, rules.MAX_HP)
                     pickup.active = False
                     pickup.respawn_timer = rules.PICKUP_RESPAWN_TICKS
-                    state.events.append(("pickup", p.id))
+                    state.events.append(("pickup", p.id, actual_heal))
                     break
         else:
             pickup.respawn_timer -= 1
