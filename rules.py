@@ -39,18 +39,19 @@ SPAWN_MARGIN = 1  # tiles from corner
 
 def on_hit(attacker, defender, damage):
     """Called when a projectile hits a player. Return actual damage dealt.
-    Wild variance: 20% whiff, 30% normal, 30% 2x, 20% 4x.
-    Recoil 5."""
-    attacker.hp -= 6  # recoil
+    Wild variance: 20% whiff, 30% normal, 30% 2x, 20% 3x.
+    Recoil 6 (only on actual hit)."""
     roll = _rng.random()
     if roll < 0.20:
-        return 0  # whiff
+        return 0  # whiff — no recoil
     elif roll < 0.50:
-        return damage
+        dmg = damage
     elif roll < 0.80:
-        return damage * 2
+        dmg = damage * 2
     else:
-        return damage * 4
+        dmg = damage * 3
+    attacker.hp = max(0, attacker.hp - 6)  # recoil only on actual hit
+    return dmg
 
 
 def on_pickup(player, pickup_type):
