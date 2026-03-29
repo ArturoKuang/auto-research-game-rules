@@ -13,7 +13,7 @@ GRID_SIZE = 7
 WALL_DENSITY = 0.08
 
 # === Player ===
-MAX_HP = 40
+MAX_HP = 30
 MOVE_SPEED = 1  # tiles per action (always 1 for grid movement)
 
 # === Combat ===
@@ -41,8 +41,8 @@ def on_hit(attacker, defender, damage):
     """Called when a projectile hits a player. Return actual damage dealt.
     Recoil + high crit variance to narrow skill gap."""
     attacker.hp -= 5  # recoil — ensures both take damage
-    if _rng.random() < 0.50:
-        return int(damage * 3)  # devastating crits — any hit can be lethal
+    if _rng.random() < 0.70:
+        return int(damage * 3)  # 70% crit — most hits are lethal on 30 HP
     return damage
 
 
