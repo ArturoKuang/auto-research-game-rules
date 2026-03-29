@@ -18,7 +18,7 @@ MOVE_SPEED = 1  # tiles per action (always 1 for grid movement)
 
 # === Combat ===
 ATTACK_DAMAGE = 10
-PROJECTILE_SPEED = 2  # tiles moved per tick
+PROJECTILE_SPEED = 1  # slow projectiles linger as hazards
 PROJECTILE_RANGE = 6  # covers most of grid
 ATTACK_COOLDOWN = 1   # rapid fire
 
