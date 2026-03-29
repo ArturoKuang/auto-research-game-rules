@@ -11,14 +11,14 @@ GRID_SIZE = 15
 WALL_DENSITY = 0.15  # fraction of interior tiles that are walls
 
 # === Player ===
-MAX_HP = 100
+MAX_HP = 60
 MOVE_SPEED = 1  # tiles per action (always 1 for grid movement)
 
 # === Combat ===
-ATTACK_DAMAGE = 20
-PROJECTILE_SPEED = 2  # tiles moved per tick
-PROJECTILE_RANGE = 8  # max tiles before projectile expires
-ATTACK_COOLDOWN = 5   # ticks between shots
+ATTACK_DAMAGE = 25
+PROJECTILE_SPEED = 3  # tiles moved per tick
+PROJECTILE_RANGE = 10  # max tiles before projectile expires
+ATTACK_COOLDOWN = 3   # ticks between shots
 
 # === Pickups ===
 HEALTH_PACK_HEAL = 30
