@@ -13,7 +13,7 @@ GRID_SIZE = 7
 WALL_DENSITY = 0.05  # nearly open arena — tiny grid forces encounters
 
 # === Player ===
-MAX_HP = 60
+MAX_HP = 45
 MOVE_SPEED = 1  # tiles per action (always 1 for grid movement)
 
 # === Combat ===
@@ -41,9 +41,9 @@ def on_hit(attacker, defender, damage):
     """Called when a projectile hits a player. Return actual damage dealt.
     Recoil: attacker takes 5 HP self-damage on every hit (ensures both take damage).
     Crit: 40% chance of 2x damage adds upset variance."""
-    attacker.hp -= 8  # recoil damage — penalizes frequent shooters
+    attacker.hp -= 5  # recoil — ensures both take damage
     if _rng.random() < 0.50:
-        return int(damage * 2)
+        return int(damage * 2.5)  # strong crits give random upset potential
     return damage
 
 
