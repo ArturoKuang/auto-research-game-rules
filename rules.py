@@ -52,6 +52,7 @@ def on_pickup(player, pickup_type):
 
 
 def spawn_positions(grid_size):
-    """Return ((x1,y1), (x2,y2)) spawn positions — must be rotationally symmetric."""
-    m = SPAWN_MARGIN
-    return ((m, m), (grid_size - 1 - m, grid_size - 1 - m))
+    """Return ((x1,y1), (x2,y2)) spawn positions — must be rotationally symmetric.
+    Spawn on same row near center, 2 tiles apart for immediate combat."""
+    mid = grid_size // 2
+    return ((mid - 1, mid), (mid + 1, mid))
