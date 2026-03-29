@@ -13,7 +13,7 @@ GRID_SIZE = 7
 WALL_DENSITY = 0.08
 
 # === Player ===
-MAX_HP = 40
+MAX_HP = 30
 MOVE_SPEED = 1  # tiles per action (always 1 for grid movement)
 
 # === Combat ===
