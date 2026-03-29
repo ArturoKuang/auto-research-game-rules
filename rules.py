@@ -41,7 +41,7 @@ def on_hit(attacker, defender, damage):
     """Called when a projectile hits a player. Return actual damage dealt.
     Wild variance: 20% whiff, 30% normal, 30% 2x, 20% 4x.
     Recoil 5."""
-    attacker.hp -= 7  # recoil
+    attacker.hp -= 6  # recoil
     roll = _rng.random()
     if roll < 0.20:
         return 0  # whiff
