@@ -9,23 +9,23 @@ runs evaluate.py, and keeps or discards based on the composite score.
 import random as _rng
 
 # === Grid ===
-GRID_SIZE = 11
-WALL_DENSITY = 0.15
+GRID_SIZE = 7
+WALL_DENSITY = 0.08
 
 # === Player ===
-MAX_HP = 60
+MAX_HP = 30
 MOVE_SPEED = 1  # tiles per action (always 1 for grid movement)
 
 # === Combat ===
 ATTACK_DAMAGE = 10
 PROJECTILE_SPEED = 2  # tiles moved per tick
-PROJECTILE_RANGE = 10  # long range
+PROJECTILE_RANGE = 6  # covers most of grid
 ATTACK_COOLDOWN = 1   # rapid fire
 
 # === Pickups ===
-HEALTH_PACK_HEAL = 20
+HEALTH_PACK_HEAL = 25
 HEALTH_PACK_COUNT = 3
-PICKUP_RESPAWN_TICKS = 30
+PICKUP_RESPAWN_TICKS = 20
 
 # === Game ===
 MAX_TICKS = 300
@@ -39,7 +39,7 @@ SPAWN_MARGIN = 1  # tiles from corner
 
 def on_hit(attacker, defender, damage):
     """Called when a projectile hits a player. Return actual damage dealt.
-    Recoil 5 + 50% crit 3x. Larger grid means more random shots over time."""
+    Recoil 5 + 50% crit 3x on 7x7 grid with close spawns."""
     attacker.hp -= 5  # recoil
     if _rng.random() < 0.50:
         return int(damage * 3)
@@ -53,6 +53,6 @@ def on_pickup(player, pickup_type):
 
 def spawn_positions(grid_size):
     """Return ((x1,y1), (x2,y2)) spawn positions — must be rotationally symmetric.
-    Close spawns on same row for immediate engagement."""
+    Close spawns on same row for immediate combat."""
     mid = grid_size // 2
     return ((mid - 1, mid), (mid + 1, mid))
