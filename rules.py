@@ -10,22 +10,22 @@ import random as _rng
 
 # === Grid ===
 GRID_SIZE = 7
-WALL_DENSITY = 0.05  # nearly open arena — tiny grid forces encounters
+WALL_DENSITY = 0.08
 
 # === Player ===
-MAX_HP = 45
+MAX_HP = 40
 MOVE_SPEED = 1  # tiles per action (always 1 for grid movement)
 
 # === Combat ===
-ATTACK_DAMAGE = 15
+ATTACK_DAMAGE = 10
 PROJECTILE_SPEED = 2  # tiles moved per tick
-PROJECTILE_RANGE = 6  # covers most of the small grid
-ATTACK_COOLDOWN = 2   # ticks between shots
+PROJECTILE_RANGE = 6  # covers most of grid
+ATTACK_COOLDOWN = 1   # rapid fire
 
 # === Pickups ===
 HEALTH_PACK_HEAL = 15
 HEALTH_PACK_COUNT = 1
-PICKUP_RESPAWN_TICKS = 40
+PICKUP_RESPAWN_TICKS = 30
 
 # === Game ===
 MAX_TICKS = 200
@@ -39,11 +39,10 @@ SPAWN_MARGIN = 1  # tiles from corner
 
 def on_hit(attacker, defender, damage):
     """Called when a projectile hits a player. Return actual damage dealt.
-    Recoil: attacker takes 5 HP self-damage on every hit (ensures both take damage).
-    Crit: 40% chance of 2x damage adds upset variance."""
+    Recoil + high crit variance to narrow skill gap."""
     attacker.hp -= 5  # recoil — ensures both take damage
     if _rng.random() < 0.50:
-        return int(damage * 2.5)  # strong crits give random upset potential
+        return int(damage * 3)  # devastating crits — any hit can be lethal
     return damage
 
 
