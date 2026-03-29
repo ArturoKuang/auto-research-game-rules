@@ -222,6 +222,12 @@ def step_state(state, actions):
             if targets[pid] == other_pos:
                 del targets[pid]
 
+    # Prevent swapping positions (BUG-6 fix)
+    if (0 in targets and 1 in targets
+            and targets[0] == (state.players[1].x, state.players[1].y)
+            and targets[1] == (state.players[0].x, state.players[0].y)):
+        targets.clear()
+
     for pid, (nx, ny) in targets.items():
         state.players[pid].x = nx
         state.players[pid].y = ny
