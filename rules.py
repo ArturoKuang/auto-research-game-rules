@@ -6,37 +6,43 @@ the grid arena deathmatch. The agentic loop modifies this file,
 runs evaluate.py, and keeps or discards based on the composite score.
 """
 
+import random as _rng
+
 # === Grid ===
-GRID_SIZE = 11
-WALL_DENSITY = 0.20  # fraction of interior tiles that are walls
+GRID_SIZE = 9
+WALL_DENSITY = 0.10  # low walls for open sightlines
 
 # === Player ===
-MAX_HP = 80
+MAX_HP = 50
 MOVE_SPEED = 1  # tiles per action (always 1 for grid movement)
 
 # === Combat ===
-ATTACK_DAMAGE = 30
+ATTACK_DAMAGE = 15
 PROJECTILE_SPEED = 2  # tiles moved per tick
 PROJECTILE_RANGE = 8  # max tiles before projectile expires
-ATTACK_COOLDOWN = 4   # ticks between shots
+ATTACK_COOLDOWN = 2   # ticks between shots
 
 # === Pickups ===
-HEALTH_PACK_HEAL = 25
-HEALTH_PACK_COUNT = 4
-PICKUP_RESPAWN_TICKS = 40
+HEALTH_PACK_HEAL = 20
+HEALTH_PACK_COUNT = 2
+PICKUP_RESPAWN_TICKS = 50
 
 # === Game ===
-MAX_TICKS = 300
+MAX_TICKS = 250
 TICK_RATE = 10  # ticks per second (visual mode only)
 
 # === Spawn ===
-SPAWN_MARGIN = 2  # tiles from corner
+SPAWN_MARGIN = 1  # tiles from corner
 
 
 # ---------- Mechanic hooks (agent can modify logic) ----------
 
 def on_hit(attacker, defender, damage):
-    """Called when a projectile hits a player. Return actual damage dealt."""
+    """Called when a projectile hits a player. Return actual damage dealt.
+    Critical hit system: 30% chance of 2x damage adds variance that
+    gives weaker players (random) a fighting chance."""
+    if _rng.random() < 0.30:
+        return damage * 2
     return damage
 
 
