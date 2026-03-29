@@ -7,26 +7,26 @@ runs evaluate.py, and keeps or discards based on the composite score.
 """
 
 # === Grid ===
-GRID_SIZE = 15
-WALL_DENSITY = 0.15  # fraction of interior tiles that are walls
+GRID_SIZE = 11
+WALL_DENSITY = 0.20  # fraction of interior tiles that are walls
 
 # === Player ===
-MAX_HP = 60
+MAX_HP = 80
 MOVE_SPEED = 1  # tiles per action (always 1 for grid movement)
 
 # === Combat ===
-ATTACK_DAMAGE = 25
-PROJECTILE_SPEED = 3  # tiles moved per tick
-PROJECTILE_RANGE = 10  # max tiles before projectile expires
-ATTACK_COOLDOWN = 3   # ticks between shots
+ATTACK_DAMAGE = 30
+PROJECTILE_SPEED = 2  # tiles moved per tick
+PROJECTILE_RANGE = 8  # max tiles before projectile expires
+ATTACK_COOLDOWN = 4   # ticks between shots
 
 # === Pickups ===
-HEALTH_PACK_HEAL = 30
-HEALTH_PACK_COUNT = 3
-PICKUP_RESPAWN_TICKS = 60
+HEALTH_PACK_HEAL = 25
+HEALTH_PACK_COUNT = 4
+PICKUP_RESPAWN_TICKS = 40
 
 # === Game ===
-MAX_TICKS = 500
+MAX_TICKS = 300
 TICK_RATE = 10  # ticks per second (visual mode only)
 
 # === Spawn ===
